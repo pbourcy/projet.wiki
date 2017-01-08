@@ -4,13 +4,13 @@ Rapport par P.B. et C.A.
 https://fr.wikipedia.org/wiki/Backgammon
 
 
-1  2 3 4 5 6 7 8 9 10 11 12
-\/\/\/\/\/\/|\/\/\/\/\/\/|
-            |            |
-            |            |
-/\/\/\/\/\/\|/\/\/\/\/\/\|
-13  15  17   19  21  23
-  14  16  18   20  22  24
+    1 2 3 4 5 6 7 8 9 10 11 12
+    \/\/\/\/\/\/|\/\/\/\/\/\/|
+                |            |
+                |            |
+    /\/\/\/\/\/\|/\/\/\/\/\/\|
+    13  15  17   19  21  23
+      14  16  18   20  22  24
 
 Le but de notre projet est de créer une I.A. capable de calculer les coups 2/3 tours en avances et d'utiliser le meilleur de ces coups.
 Pour cela on utilise du C, en créant un arbre de coups possible.
@@ -32,18 +32,18 @@ Sauf que l'adversaire va jouer a son tour, au tour n+1, on cherche donc le coup 
 
 Exemple avec 3 coups possibles :
 
-tour n (nous)                      max
-                                 /  |  \
-                               /    |    \
-                              3     1     5 
+    tour n (nous)                      max
+                                     /  |  \
+                                   /    |    \
+                                  3     1     5 
 ---------------------------------------------------------
-tour n+1 (opposant)          min   min   min
-                           /  |    / \    |  \
-                          4   2   4   1   3   2 
+    tour n+1 (opposant)          min   min   min
+                               /  |    / \    |  \
+                              4   2   4   1   3   2 
 ---------------------------------------------------------
-tour n+2 (nous)          max max max max max max
-                        / |  /\  /\  /\  /\   | \   
-Valeurs des coups:     1  4 3 4 2 1 1 2 1  3  3  1
+    tour n+2 (nous)          max max max max max max
+                            / |  /\  /\  /\  /\   | \   
+    Valeurs des coups:     1  4 3 4 2 1 1 2 1  3  3  1
 
 Ici on va choisir la branche : 
 
