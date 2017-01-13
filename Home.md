@@ -7,7 +7,7 @@ https://fr.wikipedia.org/wiki/Backgammon
 #Algorithme
 L'algorithme principale sera une fonction backtrack, qui sera récursive.
 
-## **Récursivité**
+### **Récursivité**
 La fonction prendra un seul argument, la profondeur "restante".
 Le plateau sera donné comme variable globale, puisqu'il change au cours du jeu.
 Les dés seront données à l'aide d'une autre fonction que l'on appellera plus tard.
@@ -21,7 +21,7 @@ Si `profondeur` ne dépasse pas `profondeur_max`, alors on va appeler backtrack 
 Donc en utilisant une boucle for, pour chaque coup dans l'éventail de possibilité (pour chaque branche de l'arbre).
 A ce moment la on utilise la fonction minmax qui nous permet de possibilité.
 
-##Différentes fonctions
+### **Différentes fonctions**
 Les autres fonctions seront :
 * `Minmax` Renvoie un int : min ou max
 * `Evaluation` Renvoie un int : Une valeur que l'on va comparer a d'autre. 
