@@ -4,88 +4,59 @@ Rapport par P.B. et C.A.
 https://fr.wikipedia.org/wiki/Backgammon
 
 
-    1 2 3 4 5 6 7 8 9 10 11 12
-    \/\/\/\/\/\/|\/\/\/\/\/\/|
-                |            |
-                |            |
-    /\/\/\/\/\/\|/\/\/\/\/\/\|
-    13  15  17   19  21  23
-      14  16  18   20  22  24
+#Algorithme
+L'algorithme principale sera une fonction backtrack, qui sera récursive.
 
-Le but de notre projet est de créer une I.A. capable de calculer les coups 2/3 tours en avances et d'utiliser le meilleur de ces coups.
-Pour cela on utilise du C, en créant un arbre de coups possible.
+## **Récursivité**
+La fonction prendra un seul argument, la profondeur "restante".
+Le plateau sera donné comme variable globale, puisqu'il change au cours du jeu.
+Les dés seront données à l'aide d'une autre fonction que l'on appellera plus tard.
+La valeur de l'évaluation de chaque coup sera aussi donnée par une autre fonction que l'on appellera plus tard.
 
-On peut utiliser l'itérativité, mais cette méthode n'est pas optimisé, donc lente et inefficace. C'est pourquoi on va opter pour une méthode récursive moins lourde qui va calculer jusqu'a 3 coups a l'avance (aprés 3 coups ça commence à devenir trop lourd, il y a trop de possibilité pour le backgammon).
+L'algorithme va créer une liste de coup possible a l'aide du fichier `regles.h`
 
-L'idée est de noter chaque coup possible en fonction de son ingéniosité et/ou de l'avantage qu'il donne à la machine.
-Exemple :
+Puis va tester si on peut toujours aller plus profondément dans l'arbre ou non, avec une valeur `profondeur_max` qui ne change pas et une variable `profondeur` qui va augmenter de 1 à chaque passage. Dés que l'on dépasse la valeur de `profondeur_max` on s'arréte et on renvoie la valeur de l'évaluation du coup.
 
-tour n : La machine joue, elle a le choix entre 3 coups, n°1, n°2, n°3 qui va chacun produire un nouveau eventail de coup possible.
-tour n+1 : l'opposant joue parmi l'eventail de coup possible produit par le coup au tour n.
-tour n+2 : La machine joue le coup qui l'avantage le plus.
+Si `profondeur` ne dépasse pas `profondeur_max`, alors on va appeler backtrack à nouveau pour chaque coup possible.
+Donc en utilisant une boucle for, pour chaque coup dans l'éventail de possibilité (pour chaque branche de l'arbre).
+A ce moment la on utilise la fonction minmax qui nous permet de possibilité.
 
-On cherche le coup qui nous avantage le plus.
-Cela veut dire que dans l'arbre des coups possibles, il n'est pas nécéssaire de calculer tous les coups possible aprés le coup n°1 si celui-ci n'est pas le plus intéréssant.
+##Différentes fonctions
+Les autres fonctions seront :
+* `Minmax` Renvoie un int : min ou max
+* `Evaluation` Renvoie un int : Une valeur que l'on va comparer a d'autre. 
+* `Affichage` Ne renvoie rien.
+* `CoupAutorise` Renvoie un booléen 1 ou 0.
+Et éventuellement 
+* `Creation echiquier` Renvoie un pointeur vers la premiére case du plateau.
 
-D'ou l'intérét d'utiliser le min/max, puisqu'on ne regarde que la note la plus haute.
-Sauf que l'adversaire va jouer a son tour, au tour n+1, on cherche donc le coup qui nous désavantage le plus (on se mets dans la situation ou le joueur fait des bons coups, on "prévoit" le pire.). Au tour n+2 c'est de nouveau à nous de jouer.
+#Implémentation
 
-Exemple avec 3 coups possibles :
+Pour implémenter tout cela, il nous faudra utiliser plusieurs fichiers. Par exemple celui des régles sera un fichier a part.
 
-    tour n (nous)                      max
-                                     /  |  \
-                                   /    |    \
-                                  3     1     5 
----------------------------------------------------------
-    tour n+1 (opposant)          min   min   min
-                               /  |    / \    |  \
-                              4   2   4   1   3   2 
----------------------------------------------------------
-    tour n+2 (nous)          max max max max max max
-                            / |  /\  /\  /\  /\   | \   
-    Valeurs des coups:     1  4 3 4 2 1 1 2 1  3  3  1
+Nous aurons alors : 
+* Un fichier `regles` que l'on appelera pour la fonction `CoupAutorise`
+* Un fichier `algorithme` ou il y aura le corps de l'algorithme.
+* Un fichier `Affichage` ou sera créé l'échiquier mais ou il sera aussi modifié.
+* Un fichier principal `main.c` ou tout sera mis en commun. (remplaçable par un makefile ?).
 
-Ici on va choisir la branche : 
+***
 
-                                   max
-                                      \
-                                        \
-                                         5 
----------------------------------------------------------
-                                         min
-                                             \
-                                              2 
----------------------------------------------------------
-                                             max
-                                              |
-                                              3                                   
+L'échiquier sera sous la forme d'un tableau 10`*`12, 12 pour la largeur, 10 pour le nombre de place possible.
+Plutôt que de mettre 5 coup dans une case, on préférera mettre un coup par case, et vérifier ensuite si chaque case de i jusqu'à 5 pour [i][3] est remplie par exemple (pour la colonne 3).
+Il peut aussi être sous la forme de deux matrice 5`*`12, avec chacunes des matrices correspondant à la partie haute et basse.
 
-Car c'est celle qui nous avantage le plus "au final" de 3 coups possible. Bien sur si le le joueur joue autre chose que le meilleur coup possible pour lui, la machine s'adapte.
+***
 
+La valeur de l'évaluation de chaque case sera calculé a l'aide du fichier régle pour d'abord vérifier si le coup est possible, et ensuite quels sont les autres coups possible à partir de celui la. Il sera calculé a travers différent facteur : 
++ Plus le nombre des coups possibles est grand et/ou réduise le nombre de coups de l'adversaire, plus le score sera élevé.
++ Plus le coup rapproche de la fin de l'échiquier (donc de la fin de notre matrice dans ce cas), plus le score sera élevé.
 
-Cela veut dire qu'on calculera uniquement cette partie la de l'arbre, puisque le reste de l'arbre sont des coups qui ne pourront pas être joués : 
+***
 
-                                   max
-                                 /  |  \
-                               /    |    \
-                              3     1     5 
----------------------------------------------------------
-                                          min
-                                          |  \
-                                          3   2 
----------------------------------------------------------
-                                         max max
-                                         /\   | \   
-                                        1  3  3  1
+Enfin, les coups pourront être joués grace au fichier `affichage`, ou la machine jouera automatiquement mais l'humain choisira son coup possible parmis une liste proposée, par exemple : 
+* 1 3 "->" 2 4
+* 1 5 "->" 5 6
 
-
-
-
-
-
-
-On va donc créer une fonction principale "backtrack", qui va calculer l'éventail de coup possible, donc une fonction min/max.
-Une fonction sera évidémment nécéssaire pour simuler le plateau (ou on utiliser une variable globale), ainsi que les pions et les dées.
-Une fonction pour l'interface graphique.
-
-D'autres fonctions peuvent s'ajouter en fonction des besoins du projet au fur et à mesure.
+1 3 correspond a la premiére case de la 3eme colonne, qui peut aller sur 2 4 car la premiére case est déjà affiché.
+Il s'agit de l'implémentation qui nécéssite le plus d'amélioration car l'interface ne sera pas pratique.
