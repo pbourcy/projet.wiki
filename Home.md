@@ -21,42 +21,26 @@ Si `profondeur` ne dépasse pas `profondeur_max`, alors on va appeler backtrack 
 Donc en utilisant une boucle for, pour chaque coup dans l'éventail de possibilité (pour chaque branche de l'arbre).
 A ce moment la on utilise la fonction minmax qui nous permet de possibilité.
 
-### **Différentes fonctions**
-Les autres fonctions seront :
-* `Minmax` Renvoie un int : min ou max
-* `Evaluation` Renvoie un int : Une valeur que l'on va comparer a d'autre. 
-* `Affichage` Ne renvoie rien.
-* `CoupAutorise` Renvoie un booléen 1 ou 0.
-Et éventuellement 
-* `Creation echiquier` Renvoie un pointeur vers la premiére case du plateau.
-
 #Implémentation
 
-Pour implémenter tout cela, il nous faudra utiliser plusieurs fichiers. Par exemple celui des régles sera un fichier a part.
+***
 
-Nous aurons alors : 
-* Un fichier `regles` que l'on appelera pour la fonction `CoupAutorise`
-* Un fichier `algorithme` ou il y aura le corps de l'algorithme.
-* Un fichier `Affichage` ou sera créé l'échiquier mais ou il sera aussi modifié.
-* Un fichier principal `main.c` ou tout sera mis en commun. (remplaçable par un makefile ?).
+L'échiquier sera sous la forme d'un tableau de 24 cases, le joueur ira de +24 a 0, inversement pour l'IA.
+Les pions seront représentés par une valeur positive ou négative. Le nombre de pion étant déterminé par la valeur + ou - de la case. Une case ayant pour valeur 0 est vide.
+
+A cela on ajoute 4 entier, `pionsMortJoueur` et `pionsMortAI` que l'on utilise pour stocker la valeur des pions mort (donc exclu du plateau).
+`pionsGagneJoueur` et `pionsGagneAI` sert pour compter le nombre de pions sortis du plateau a la fin de la partie. Une fois atteint une certaine valeur la partie stop.
 
 ***
 
-L'échiquier sera sous la forme d'un tableau 10`*`12, 12 pour la largeur, 10 pour le nombre de place possible.
-Plutôt que de mettre 5 coup dans une case, on préférera mettre un coup par case, et vérifier ensuite si chaque case de i jusqu'à 5 pour [i][3] est remplie par exemple (pour la colonne 3).
-Il peut aussi être sous la forme de deux matrice 5`*`12, avec chacunes des matrices correspondant à la partie haute et basse.
+Pour déterminer si une case est jouable, nous allons utiliser une fonction `Jouable` qui va d'abord parcourir les 24 cases ou sont les pions sur le plateau. Une fois trouvé, on ajoute dans 3 variables a b c la position du pion ainsi que la valeur d'un dé (a), puis d'un autre (b), et enfin des 2 ensembles (c).
+Nous regardons alors si a b c sont des valeurs entre 0 et 24, et si la case n'est pas déjà occupé par plus de 2 pions adverses.
+Si ce n'est pas le cas, on déclare que ces cases peuvent être jouées.
+
+Dans le cas ou `pionsMort` Joueur/AI =/= 0, alors tout action autre est stoppé et on ajoute la valeur des dées a partir de 0 ou de 24.
 
 ***
 
-La valeur de l'évaluation de chaque case sera calculé a l'aide du fichier régle pour d'abord vérifier si le coup est possible, et ensuite quels sont les autres coups possible à partir de celui la. Il sera calculé a travers différent facteur : 
-+ Plus le nombre des coups possibles est grand et/ou réduise le nombre de coups de l'adversaire, plus le score sera élevé.
-+ Plus le coup rapproche de la fin de l'échiquier (donc de la fin de notre matrice dans ce cas), plus le score sera élevé.
-
-***
-
-Enfin, les coups pourront être joués grace au fichier `affichage`, ou la machine jouera automatiquement mais l'humain choisira son coup possible parmis une liste proposée, par exemple : 
-* 1 3 "->" 2 4
-* 1 5 "->" 5 6
-
-1 3 correspond a la premiére case de la 3eme colonne, qui peut aller sur 2 4 car la premiére case est déjà affiché.
-Il s'agit de l'implémentation qui nécéssite le plus d'amélioration car l'interface ne sera pas pratique.
+Pour déclencher la phase final du jeu, on va utiliser une boucle while qui a chaque tour, va déterminer la position du premier pion dans les 24 cases.
+Par exemple pour l'IA ( de 0 a 24 ), on va parcourir la liste, et tant que l'on ne rencontre pas de pion on continue. Si la valeur d'un compteur dans la boucle dépasse 16 (donc que tous les pions sont dans les 6 derniéres cases), alors la phase final du jeu est déclenché avec une variable qui passe de 0 a 1.
+On peut ainsi commencer a stocker dans `pionsGagne` Joueur/IA.
