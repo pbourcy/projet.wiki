@@ -1,9 +1,3 @@
-# projet
-Rapport par P.B. et C.A.
-
-https://fr.wikipedia.org/wiki/Backgammon
-
-
 #Algorithme
 L'algorithme principale sera une fonction backtrack, qui sera récursive.
 
