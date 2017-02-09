@@ -1,0 +1,18 @@
+## Projet réalisation IA Backgammon
+
+### 1. Description du projet et des différents modules/fonctions
+* [[Introduction au backgammon | Link ]]
+* [[Modules et fonctions expliqués et détaillés | Link ]]
+
+
+### 2. Avancement chronologique du projet
+* [[Analyse| Link ]]
+* [[Implémentation | link ]]
+* [[Création des modules et finalisation du projet | Link ]]
+* [[Ce qui n'a pas pu être fait | link ]]
+
+
+### 3. Autre
+* [[Difficulté rencontrés lors du projet| Link ]]
+* [[Les tests effectués | Link ]]
+* [[Toutes les images et schémas | Link ]]

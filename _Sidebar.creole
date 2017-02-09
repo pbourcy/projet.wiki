@@ -1,9 +1,0 @@
-[[Bilan de l'avancement|Link]]
-[[Bilan de l'avancement|Link]]
-[[Bilan de l'avancement|Link]]
-[[Bilan de l'avancement|Link]]
-       - un bilan de l’avancement
-        - des difficultés rencontrées
-        - des points forts de votre projet
-        - des tests que vous avez fait
-        - de ce que le projet vous a apporté (y compris ce que vous ne re-feriez pas de la même manière)
