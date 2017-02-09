@@ -1,5 +1,7 @@
 ## Projet réalisation IA Backgammon
 
+![](http://puu.sh/tW2sY/5fe9eebef0.png)
+
 ### 1. Description du projet et des différents modules/fonctions
 * [[Introduction au backgammon | Link ]]
 * [[Modules et fonctions expliqués et détaillés | Link ]]
