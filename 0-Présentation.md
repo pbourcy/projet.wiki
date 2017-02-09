@@ -12,7 +12,3 @@ Notre but est de créer un algorithme qui nous permet de :
 + afficher le plateau ainsi que les pions, ou l'on peut jouer machine contre humain.
 
 
-
-![](https://screenshots.en.sftcdn.net/en/scrn/51000/51394/backgammon-classic-14.jpg)
-
-(Exemple d'affichage pris sur le web).
