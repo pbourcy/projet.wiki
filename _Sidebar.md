@@ -17,4 +17,3 @@
 ### 3. Autre
 * [[Difficulté rencontrés lors du projet| Link ]]
 * [[Les tests effectués | Link ]]
-* [[Toutes les images et schémas | Link ]]
