@@ -3,7 +3,7 @@
 ![](http://puu.sh/tW2sY/5fe9eebef0.png)
 
 ### 1. Description du projet et des différents modules/fonctions
-* [[Introduction au backgammon | Link ]]
+* [[Introduction au backgammon | https://github.com/pbourcy/projet/wiki/1.1-Introduction-au-backgammon]]
 * [[Modules et fonctions expliqués et détaillés | Link ]]
 
 
