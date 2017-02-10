@@ -14,4 +14,4 @@
 * [[Ce qui n'a pas pu être fait | https://github.com/pbourcy/projet/wiki/2.-Avancement-chronologique-du-projet#ce-qui-na-pas-pu-%C3%AAtre-fait]]
 
 
-### 3. [[Autre | https://github.com/pbourcy/projet/wiki/3.-Difficult%C3%A9-rencontr%C3%A9s-lors-du-projet]]
+### 3. [[Autre | https://github.com/pbourcy/projet/wiki/3.-Difficultees-rencontres-lors-du-projet]]
