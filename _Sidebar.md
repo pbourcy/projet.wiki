@@ -1,6 +1,6 @@
 ## Projet réalisation IA Backgammon
 
-[[https://github.com/pbourcy/projet/blob/master/backgammon.png|https://github.com/pbourcy/projet/wiki/0-Pr%C3%A9sentation]]
+[[https://github.com/pbourcy/projet/blob/master/backgammon.png|https://github.com/pbourcy/projet/wiki/0-Presentation]]
 
 ### 1. Description du projet et des différents modules/fonctions
 * [[Introduction au backgammon | https://github.com/pbourcy/projet/wiki/1.1-Introduction-au-backgammon]]
