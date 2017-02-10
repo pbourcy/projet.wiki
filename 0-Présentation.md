@@ -1,9 +1,3 @@
-# projet
-Rapport par P.B. et C.A.
-
-https://fr.wikipedia.org/wiki/Backgammon
-
-
 Notre but est de créer un algorithme qui nous permet de : 
 + calculer les coups possible efficacement.
 + calculer la "valeur" de chaque coup possible.
