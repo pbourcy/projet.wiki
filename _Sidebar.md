@@ -4,7 +4,7 @@
 
 ### 1. Description du projet et des différents modules/fonctions
 * [[Introduction au backgammon | https://github.com/pbourcy/projet/wiki/1.1-Introduction-au-backgammon]]
-* [[Modules et fonctions expliqués et détaillés | Link ]]
+* [[Modules et fonctions expliqués et détaillés | https://github.com/pbourcy/projet/wiki/1.2-Modules-et-fonctions-expliqu%C3%A9s-et-d%C3%A9taill%C3%A9s]]
 
 
 ### 2. Avancement chronologique du projet
